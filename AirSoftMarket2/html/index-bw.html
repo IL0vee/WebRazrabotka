@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Страйкбол-Арсенал | Чёрно-белая версия</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #ffffff;
+      color: #000000;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    header {
+      background: #000000;
+      color: #ffffff;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid #333333;
+    }
+
+    .header-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    nav a.active {
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    /* Promo banner */
+    .promo-banner {
+      background: #333333;
+      color: #ffffff;
+      text-align: center;
+      padding: 0.6rem;
+      font-weight: bold;
+    }
+
+    /* Tab content */
+    .tab-content {
+      display: none;
+      max-width: 1300px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Sections */
+    section {
+      background: #ffffff;
+      border: 1px solid #cccccc;
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      border-left: 4px solid #000000;
+      padding-left: 1rem;
+      margin-bottom: 1.5rem;
+      color: #000000;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      background: #f5f5f5;
+      border: 1px solid #cccccc;
+    }
+
+    .hero h2 {
+      border-left: none;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-btn {
+      background: #000000;
+      color: #ffffff;
+      padding: 0.8rem 2rem;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+
+    .hero-btn:hover {
+      background: #333333;
+    }
+
+    /* Features grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .feature-card {
+      text-align: center;
+      padding: 1.5rem;
+      background: #f5f5f5;
+      border: 1px solid #cccccc;
+      border-radius: 8px;
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .filters input, .filters select {
+      padding: 0.7rem;
+      border-radius: 8px;
+      border: 1px solid #999999;
+      font-size: 1rem;
+      background: #ffffff;
+    }
+
+    .filters input {
+      flex: 2;
+      min-width: 180px;
+    }
+
+    /* Products */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .product {
+      background: #f5f5f5;
+      border-radius: 8px;
+      padding: 1rem;
+      border: 1px solid #cccccc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product h3 {
+      color: #000000;
+      margin-bottom: 0.5rem;
+    }
+
+    .product .category-badge {
+      display: inline-block;
+      background: #e0e0e0;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.8rem;
+      color: #000000;
+    }
+
+    .product .price {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #000000;
+      margin: 0.8rem 0;
+    }
+
+    .product button {
+      background: #000000;
+      color: #ffffff;
+      border: none;
+      padding: 0.6rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+    }
+
+    .product button:hover {
+      background: #333333;
+    }
+
+    /* Cart */
+    .cart-items-container {
+      max-height: 400px;
+      overflow-y: auto;
+      margin-bottom: 1rem;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem;
+      border-bottom: 1px solid #cccccc;
+      background: #f5f5f5;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .cart-item-info {
+      flex: 3;
+    }
+
+    .cart-item-actions button {
+      background: #333333;
+      margin-left: 0.5rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 4px;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+
+    .cart-item-actions button:hover {
+      background: #000000;
+    }
+
+    .empty-cart-message {
+      text-align: center;
+      color: #666666;
+      padding: 2rem;
+    }
+
+    .cart-summary {
+      text-align: right;
+      border-top: 2px solid #cccccc;
+      padding-top: 1rem;
+      margin-top: 1rem;
+    }
+
+    .total-price {
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+
+    .cart-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+    }
+
+    .clear-btn, .checkout-btn {
+      padding: 0.7rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .clear-btn {
+      background: #666666;
+      color: white;
+    }
+
+    .checkout-btn {
+      background: #000000;
+      color: white;
+    }
+
+    /* Account */
+    .account-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .profile-card, .orders-preview, .favorites-preview {
+      background: #f5f5f5;
+      border-radius: 8px;
+      padding: 1.2rem;
+      border: 1px solid #cccccc;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .demo-profile {
+      margin-top: 10px;
+      background: #e0e0e0;
+      padding: 8px;
+      border-radius: 8px;
+    }
+
+    /* News */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .news-card {
+      background: #f5f5f5;
+      padding: 1rem;
+      border-radius: 8px;
+      border-left: 4px solid #000000;
+    }
+
+    .news-date {
+      display: block;
+      margin-top: 0.6rem;
+      font-size: 0.8rem;
+      color: #666666;
+    }
+
+    /* Contacts */
+    .contacts-info {
+      background: #f5f5f5;
+      padding: 1rem;
+      border-radius: 8px;
+      line-height: 1.8;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 450px;
+      position: relative;
+      border: 1px solid #000000;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 12px;
+      right: 20px;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    .modal-content form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .modal-content input, .modal-content textarea {
+      padding: 0.6rem;
+      border-radius: 8px;
+      border: 1px solid #999999;
+    }
+
+    footer {
+      text-align: center;
+      background: #000000;
+      color: #ffffff;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 800px) {
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      nav ul {
+        justify-content: center;
+      }
+      section {
+        padding: 1rem;
+      }
+      .cart-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <h1>⚫ Страйкбол-Арсенал | B&W</h1>
+      <nav>
+        <ul>
+          <li><a href="#" class="tab-link active" data-tab="home">Главная</a></li>
+          <li><a href="#" class="tab-link" data-tab="catalog">Каталог</a></li>
+          <li><a href="#" class="tab-link" data-tab="cart">Корзина (<span id="cart-count">0</span>)</a></li>
+          <li><a href="#" class="tab-link" data-tab="account">Личный кабинет</a></li>
+          <li><a href="#" class="tab-link" data-tab="news">Новости</a></li>
+          <li><a href="#" class="tab-link" data-tab="contacts">Контакты</a></li>
+          <li><a href="#" class="tab-link" data-tab="about">О магазине</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="promo-banner">
+      <p>⚫ Скидка 15% на первый заказ по промокоду STRIKE15 ⚫</p>
+    </div>
+
+    <!-- Главная -->
+    <div id="home-tab" class="tab-content active">
+      <section class="hero">
+        <h2>Добро пожаловать в Страйкбол-Арсенал!</h2>
+        <p>Крупнейший магазин страйкбольного оружия и экипировки в России</p>
+        <button class="hero-btn" onclick="switchToTab('catalog')">Перейти в каталог</button>
+      </section>
+
+      <section>
+        <h2>Почему выбирают нас?</h2>
+        <div class="features-grid">
+          <div class="feature-card"><div class="feature-icon">🚚</div><h3>Быстрая доставка</h3><p>По всей России за 3-7 дней</p></div>
+          <div class="feature-card"><div class="feature-icon">🔧</div><h3>Гарантия 12 месяцев</h3><p>На всё оборудование</p></div>
+          <div class="feature-card"><div class="feature-icon">💳</div><h3>Удобная оплата</h3><p>Наличные, карта, онлайн</p></div>
+          <div class="feature-card"><div class="feature-icon">⭐</div><h3>Бонусная программа</h3><p>Копите баллы и экономьте</p></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>⭐ Хиты продаж</h2>
+        <div id="popular-products" class="products"></div>
+      </section>
+    </div>
+
+    <!-- Каталог -->
+    <div id="catalog-tab" class="tab-content">
+      <section>
+        <h2>📦 Каталог товаров</h2>
+        <div class="filters">
+          <input type="text" id="search" placeholder="Поиск по названию...">
+          <select id="categoryFilter">
+            <option value="all">Все категории</option>
+            <option value="weapon">Оружие</option>
+            <option value="accessories">Аксессуары</option>
+            <option value="equipment">Экипировка</option>
+            <option value="parts">Запчасти</option>
+            <option value="new">Новинки и акции</option>
+          </select>
+        </div>
+        <div id="product-list" class="products"></div>
+      </section>
+    </div>
+
+    <!-- Корзина -->
+    <div id="cart-tab" class="tab-content">
+      <section>
+        <h2>🛒 Корзина</h2>
+        <div id="cart-items" class="cart-items-container"></div>
+        <div class="cart-summary">
+          <div class="total-price">Итого: <span id="cart-total">0</span> ₽</div>
+          <div class="cart-buttons">
+            <button id="clear-cart" class="clear-btn">Очистить корзину</button>
+            <button id="checkout" class="checkout-btn">Оформить заказ</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Личный кабинет -->
+    <div id="account-tab" class="tab-content">
+      <section>
+        <h2>👤 Личный кабинет</h2>
+        <div class="account-info">
+          <div class="profile-card">
+            <h3>Профиль</h3>
+            <p>Вы не авторизованы. <a href="#" id="fake-login">Войти</a> (демо-режим)</p>
+            <div class="demo-profile hidden" id="demo-profile">
+              <p><strong>Имя:</strong> Демо-пользователь</p>
+              <p><strong>Email:</strong> demo@strikeball.ru</p>
+              <p><strong>Бонусов:</strong> 150 баллов</p>
+            </div>
+          </div>
+          <div class="orders-preview">
+            <h3>Мои заказы</h3>
+            <ul id="orders-list"><li>У вас пока нет заказов.</li></ul>
+          </div>
+          <div class="favorites-preview">
+            <h3>⭐ Избранное</h3>
+            <ul id="favorites-list"><li>Нет избранных товаров.</li></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Новости -->
+    <div id="news-tab" class="tab-content">
+      <section>
+        <h2>📰 Новости и акции</h2>
+        <div class="news-grid">
+          <div class="news-card"><h3>🎯 Новая линейка страйкбольных автоматов</h3><p>Поступление AEG-систем с улучшенной дальностью. Старт продаж — 20 мая.</p><span class="news-date">10.04.2026</span></div>
+          <div class="news-card"><h3>🔥 Субботняя скидка на маски и защиту</h3><p>Все защитные маски и очки со скидкой 20% до конца недели.</p><span class="news-date">08.04.2026</span></div>
+          <div class="news-card"><h3>🏆 Турнир по страйкболу</h3><p>При регистрации через наш магазин — скидка на аренду снаряжения 30%.</p><span class="news-date">05.04.2026</span></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Контакты -->
+    <div id="contacts-tab" class="tab-content">
+      <section>
+        <h2>📞 Контакты</h2>
+        <div class="contacts-info">
+          <p>📧 Email: info@strikeball-shop.ru</p>
+          <p>📱 Телефон: +7 (999) 123-45-67</p>
+          <p>📍 Адрес: г. Москва, ул. Спортивная, д. 10</p>
+          <p>🕒 Режим работы: Пн-Вс 10:00 - 21:00</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- О магазине -->
+    <div id="about-tab" class="tab-content">
+      <section>
+        <h2>⭐ О магазине</h2>
+        <p>«Страйкбол-Арсенал» — лидер в продаже профессионального страйкбольного оружия и экипировки с 2015 года. Быстрая доставка по всей России, гарантия на всё оборудование 12 месяцев.</p>
+      </section>
+    </div>
+
+    <!-- Модальное окно -->
+    <div id="order-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3>Оформление заказа</h3>
+        <form id="order-form">
+          <label for="name">Ваше имя:</label>
+          <input type="text" id="name" required placeholder="Иван Иванов">
+          <label for="phone">Телефон:</label>
+          <input type="tel" id="phone" required placeholder="+7 (999) 123-45-67">
+          <label for="address">Адрес доставки:</label>
+          <textarea id="address" rows="2" required placeholder="Город, улица, дом, квартира"></textarea>
+          <button type="submit" style="background:#000; color:#fff; padding:10px; border:none; border-radius:8px; cursor:pointer;">Подтвердить заказ</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025-2026 Интернет-магазин страйкбола «Страйкбол-Арсенал» | B&W версия</p>
+  </footer>
+
+  <script>
+    const products = [
+      { id: 1, name: "Автомат АК-47", category: "weapon", price: 12000, isNew: false, isSale: false },
+      { id: 2, name: "Маска защитная", category: "equipment", price: 1500, isNew: false, isSale: false },
+      { id: 3, name: "Камуфляжный костюм", category: "equipment", price: 4500, isNew: false, isSale: false },
+      { id: 4, name: "Запасной магазин", category: "accessories", price: 900, isNew: false, isSale: false },
+      { id: 5, name: "Снайперская винтовка", category: "weapon", price: 25000, isNew: true, isSale: false },
+      { id: 6, name: "Тактические перчатки", category: "equipment", price: 1800, isNew: false, isSale: true },
+      { id: 7, name: "Красная точка (прицел)", category: "accessories", price: 6700, isNew: true, isSale: false },
+      { id: 8, name: "Пистолет-пулемёт MP5", category: "weapon", price: 18900, isNew: false, isSale: false },
+      { id: 9, name: "Разгрузочный жилет", category: "equipment", price: 5300, isNew: false, isSale: true },
+      { id: 10, name: "Аккумулятор и зарядка", category: "parts", price: 2450, isNew: false, isSale: false }
+    ];
+
+    let cart = [];
+    let ordersHistory = [];
+    let favorites = [];
+
+    function saveCart() { localStorage.setItem('bwCart', JSON.stringify(cart)); }
+    function loadCart() { const saved = localStorage.getItem('bwCart'); cart = saved ? JSON.parse(saved) : []; renderCart(); updateCartCounter(); }
+    function updateCartCounter() { const totalItems = cart.reduce((sum, i) => sum + i.quantity, 0); document.getElementById('cart-count').innerText = totalItems; }
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      const existing = cart.find(item => item.id === productId);
+      if (existing) existing.quantity += 1;
+      else cart.push({ ...product, quantity: 1 });
+      saveCart(); renderCart(); updateCartCounter(); showNotification(`✅ ${product.name} добавлен`);
+    }
+
+    function removeFromCart(productId) { cart = cart.filter(item => item.id !== productId); saveCart(); renderCart(); updateCartCounter(); }
+    function changeQuantity(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (item) { item.quantity += delta; if (item.quantity <= 0) removeFromCart(productId); else { saveCart(); renderCart(); updateCartCounter(); } }
+    }
+    function clearCart() { if (confirm('Очистить корзину?')) { cart = []; saveCart(); renderCart(); updateCartCounter(); } }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items');
+      const totalSpan = document.getElementById('cart-total');
+      if (!container) return;
+      if (cart.length === 0) { container.innerHTML = '<p class="empty-cart-message">🧾 Корзина пуста</p>'; if (totalSpan) totalSpan.innerText = '0'; return; }
+      let total = 0, html = '';
+      cart.forEach(item => { const itemTotal = item.price * item.quantity; total += itemTotal;
+        html += `<div class="cart-item"><div class="cart-item-info"><strong>${item.name}</strong><br>${item.price} ₽ × ${item.quantity} = ${itemTotal} ₽</div>
+        <div class="cart-item-actions"><button onclick="changeQuantity(${item.id}, -1)">-</button><span>${item.quantity}</span>
+        <button onclick="changeQuantity(${item.id}, 1)">+</button><button onclick="removeFromCart(${item.id})">🗑️</button></div></div>`;
+      });
+      container.innerHTML = html; totalSpan.innerText = total;
+    }
+
+    function renderCatalog() {
+      const container = document.getElementById('product-list');
+      if (!container) return;
+      const searchTerm = document.getElementById('search')?.value.toLowerCase() || '';
+      const category = document.getElementById('categoryFilter')?.value || 'all';
+      let filtered = products.filter(product => {
+        const matchSearch = product.name.toLowerCase().includes(searchTerm);
+        let matchCategory = false;
+        if (category === 'all') matchCategory = true;
+        else if (category === 'new') matchCategory = product.isNew || product.isSale;
+        else matchCategory = product.category === category;
+        return matchSearch && matchCategory;
+      });
+      if (filtered.length === 0) { container.innerHTML = '<p>Товары не найдены</p>'; return; }
+      let html = '';
+      filtered.forEach(prod => {
+        let badge = '';
+        if (prod.isNew) badge = '<span class="category-badge" style="background:#000; color:#fff;">🔥 Новинка</span>';
+        else if (prod.isSale) badge = '<span class="category-badge" style="background:#333; color:#fff;">🎯 Акция</span>';
+        else badge = `<span class="category-badge">${getCategoryName(prod.category)}</span>`;
+        html += `<div class="product"><div>${badge}<h3>${prod.name}</h3><div class="price">${prod.price} ₽</div></div><button onclick="addToCart(${prod.id})">🛒 В корзину</button></div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderPopular() {
+      const container = document.getElementById('popular-products');
+      if (!container) return;
+      let html = '';
+      products.slice(0, 6).forEach(prod => { html += `<div class="product"><div><h3>${prod.name}</h3><div class="price">${prod.price} ₽</div></div><button onclick="addToCart(${prod.id})">🛒 В корзину</button></div>`; });
+      container.innerHTML = html;
+    }
+
+    function getCategoryName(cat) { const map = { weapon: 'Оружие', equipment: 'Экипировка', accessories: 'Аксессуары', parts: 'Запчасти' }; return map[cat] || cat; }
+
+    let modal, orderForm;
+    function openOrderModal() { if (cart.length === 0) { alert('Корзина пуста'); return; } if (modal) modal.style.display = 'flex'; }
+    function closeOrderModal() { if (modal) modal.style.display = 'none'; }
+    function submitOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const address = document.getElementById('address').value.trim();
+      if (!name || !phone || !address) { alert('Заполните все поля!'); return; }
+      const order = { id: Date.now(), date: new Date().toLocaleString(), items: [...cart], total: cart.reduce((s,i)=> s + i.price * i.quantity, 0), customer: { name, phone, address } };
+      ordersHistory.unshift(order); updateOrdersList(); cart = []; saveCart(); renderCart(); updateCartCounter(); closeOrderModal(); alert(`✅ Заказ №${order.id} оформлен!`); document.getElementById('order-form').reset(); switchToTab('account');
+    }
+
+    function updateOrdersList() { const container = document.getElementById('orders-list'); if (!container) return; if (ordersHistory.length === 0) { container.innerHTML = '<li>У вас пока нет заказов.</li>'; return; } let html = ''; ordersHistory.slice(0, 5).forEach(order => { html += `<li><strong>${order.date}</strong> — ${order.items.length} товаров на сумму ${order.total} ₽</li>`; }); container.innerHTML = html; }
+    function updateFavoritesList() { const container = document.getElementById('favorites-list'); if (!container) return; if (favorites.length === 0) { container.innerHTML = '<li>Нет избранных товаров.</li>'; return; } let html = ''; favorites.forEach(favId => { const prod = products.find(p => p.id === favId); if (prod) html += `<li>⭐ ${prod.name}</li>`; }); container.innerHTML = html; }
+    function fakeLogin() { const demoProfile = document.getElementById('demo-profile'); const btn = document.getElementById('fake-login'); if (!demoProfile) return; demoProfile.classList.toggle('hidden'); if (!demoProfile.classList.contains('hidden')) { btn.innerText = 'Выйти'; if (favorites.length === 0) { favorites = [1, 5]; updateFavoritesList(); } } else { btn.innerText = 'Войти (демо-режим)'; } }
+    function showNotification(msg) { const notif = document.createElement('div'); notif.style.cssText = 'position:fixed;bottom:20px;right:20px;background:#000;color:#fff;padding:10px 20px;border-radius:8px;z-index:2000'; notif.innerText = msg; document.body.appendChild(notif); setTimeout(() => notif.remove(), 2000); }
+
+    function switchToTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.getElementById(`${tabId}-tab`).classList.add('active');
+      document.querySelectorAll('.tab-link').forEach(link => { link.classList.remove('active'); if (link.getAttribute('data-tab') === tabId) link.classList.add('active'); });
+      if (tabId === 'catalog') renderCatalog();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadCart(); renderCatalog(); renderPopular(); updateOrdersList(); updateFavoritesList();
+      modal = document.getElementById('order-modal'); orderForm = document.getElementById('order-form');
+      document.querySelectorAll('.tab-link').forEach(link => { link.addEventListener('click', (e) => { e.preventDefault(); switchToTab(link.getAttribute('data-tab')); }); });
+      document.getElementById('clear-cart')?.addEventListener('click', clearCart);
+      document.getElementById('checkout')?.addEventListener('click', openOrderModal);
+      document.querySelector('.close-modal')?.addEventListener('click', closeOrderModal);
+      if (orderForm) orderForm.addEventListener('submit', submitOrder);
+      document.getElementById('fake-login')?.addEventListener('click', fakeLogin);
+      document.getElementById('search')?.addEventListener('input', renderCatalog);
+      document.getElementById('categoryFilter')?.addEventListener('change', renderCatalog);
+      window.addEventListener('click', (e) => { if (e.target === modal) closeOrderModal(); });
+    });
+    window.addToCart = addToCart; window.removeFromCart = removeFromCart; window.changeQuantity = changeQuantity; window.switchToTab = switchToTab;
+  </script>
+</body>
+</html>
